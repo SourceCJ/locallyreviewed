@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Your Review</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; background: #f9f9f9; }
+        h1 { text-align: center; color: #333; }
+        form { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        label { display: block; margin: 15px 0 5px; font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        textarea { height: 120px; }
+        button { 
+            margin-top: 20px; 
+            padding: 12px 30px; 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 16px;
+        }
+        button:hover { background: #0056b3; }
+        .stars { font-size: 30px; cursor: pointer; }
+        .star { color: #ddd; }
+        .star.selected { color: #ffc107; }
+    </style>
+</head>
+<body>
+    <h1>Leave Us a Review</h1>
+    <form action="https://formsubmit.co/your-email@example.com" method="POST"> <!-- Replace with your actual email -->
+        <label for="name">Your Name</label>
+        <input type="text" name="name" required>
+
+        <label for="rating">Rating</label>
+        <div class="stars" id="stars">
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+        </div>
+        <input type="hidden" name="rating" id="rating" required>
+
+        <label for="review">Your Review</label>
+        <textarea name="review" required></textarea>
+
+        <button type="submit">Submit Review</button>
+    </form>
+
+    <script>
+        const stars = document.querySelectorAll('.star');
+        const ratingInput = document.getElementById('rating');
+        let selectedRating = 0;
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = star.getAttribute('data-value');
+                ratingInput.value = selectedRating;
+                stars.forEach(s => {
+                    s.classList.remove('selected');
+                    if (s.getAttribute('data-value') <= selectedRating) {
+                        s.classList.add('selected');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

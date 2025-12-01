@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You!</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 60px auto; padding: 20px; background: #f9f9f9; text-align: center; }
+        .container { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        h1 { color: #28a745; }
+        p { font-size: 18px; color: #333; }
+        .buttons { margin: 30px 0; }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .btn-home { background: #007bff; color: white; }
+        .btn-home:hover { background: #0056b3; }
+        .donate-btn {
+            background: #28a745;
+            color: white;
+        }
+        .donate-btn:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Thank You for Your Review! 🎉</h1>
+        <p>We truly appreciate your feedback. It helps us improve and means the world to us.</p>
+        
+        <div class="buttons">
+            <a href="index.html" class="btn btn-home">Go to Home Page</a>
+        </div>
+
+        <div>
+            <p>Want to support us further?</p>
+            <!-- PayPal Donation Button -->
+            <form action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="YOUR_BUTTON_ID_HERE" /> <!-- Replace with your actual PayPal button ID -->
+                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+                <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1" />
+            </form>
+        </div>
+    </div>
+</body>
+</html>
